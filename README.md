@@ -49,6 +49,16 @@ python3 -m http.server 8080
 
 ## 部署
 
-網站部署在 GitHub Pages。`main` 更新後，`Deploy GitHub Pages` workflow 會發布到：
+網站要放在 GitHub Pages：
 
 https://pmebruce.github.io/chart-guess/
+
+第一次需要在這個 repo 打開 Pages（這個步驟要有 repo 管理員權限）：
+
+1. 打開 https://github.com/pmebruce/chart-guess/settings/pages
+2. Build and deployment 的 Source 選 **GitHub Actions**
+3. 到 Actions 裡重跑 **Deploy GitHub Pages**，或再推一次 `main`
+
+也可以改選 **Deploy from a branch**，分支用 `main`、資料夾用 `/ (root)`。
+
+`main` 更新後，`Deploy GitHub Pages` workflow 會再發布一次。
