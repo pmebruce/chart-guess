@@ -310,6 +310,23 @@ def fetch_twse(stock: dict, opener: urllib.request.OpenerDirector) -> list[dict]
     return bars
 
 
+def trim_collapsed_tail(bars: list[dict]) -> list[dict]:
+    """Drop post-collapse penny quotes so a failed name stays usable as history."""
+    if len(bars) < MIN_BARS:
+        return bars
+    peak = max(bar["c"] for bar in bars)
+    if peak < 5 or bars[-1]["c"] >= 1:
+        return bars
+    last_good = None
+    for i, bar in enumerate(bars):
+        if bar["c"] >= 1:
+            last_good = i
+    if last_good is None:
+        return bars
+    trimmed = bars[: last_good + 1]
+    return trimmed if len(trimmed) >= MIN_BARS else bars
+
+
 def write_stock(stock: dict, bars: list[dict], source: str) -> dict:
     payload = {
         "id": stock["id"],
@@ -318,6 +335,7 @@ def write_stock(stock: dict, bars: list[dict], source: str) -> dict:
         "market": stock["market"],
         "currency": stock["currency"],
         "source": source,
+        "benchmarkOnly": bool(stock.get("benchmarkOnly")),
         "adjusted": True,
         "t": [b["t"] for b in bars],
         "o": [b["o"] for b in bars],
@@ -341,6 +359,7 @@ def write_stock(stock: dict, bars: list[dict], source: str) -> dict:
         "from": bars[0]["t"],
         "to": bars[-1]["t"],
         "source": source,
+        "benchmarkOnly": bool(stock.get("benchmarkOnly")),
     }
 
 
@@ -374,13 +393,15 @@ def main() -> int:
         if not bars:
             failures.append(stock["id"])
             continue
+        bars = trim_collapsed_tail(bars)
         meta = write_stock(stock, bars, source)
         index.append(meta)
         print(f"  {meta['bars']} bars {meta['from']} → {meta['to']} ({source})", flush=True)
         time.sleep(1.15)
 
-    if len(index) < 16:
-        print(f"Too few stocks downloaded: {len(index)}; failures={failures}", file=sys.stderr)
+    playable = [row for row in index if not row.get("benchmarkOnly")]
+    if len(playable) < 24:
+        print(f"Too few stocks downloaded: {len(playable)}; failures={failures}", file=sys.stderr)
         return 1
 
     index_payload = {
@@ -388,6 +409,7 @@ def main() -> int:
         "start": START.isoformat(),
         "source": "Yahoo Finance chart API, with FinMind and TWSE as fallbacks",
         "note": "Daily OHLCV, split/dividend adjusted when the source provides it. For practice only.",
+        "benchmarks": universe.get("benchmarks") or {"TW": "0050", "US": "SPY"},
         "stocks": index,
     }
     (DATA_DIR / "index.json").write_text(

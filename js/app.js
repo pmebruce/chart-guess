@@ -1,10 +1,9 @@
 (function () {
-  const CONTEXT = 120;
-  const REVEAL = 20;
-  const WARMUP = 60;
-  const WATCH_BAND = 0.04;
+  const Rules = window.ChartGuessRules;
+  const CONTEXT = Rules.CONTEXT;
+  const REVEAL = Rules.REVEAL;
   const STORE_SETTINGS = "chartguess.settings.v1";
-  const STORE_STATS = "chartguess.stats.v1";
+  const STORE_STATS = "chartguess.stats.v2";
 
   const defaultSettings = {
     market: "mix",
@@ -17,6 +16,7 @@
     rounds: 0,
     hits: 0,
     equity: 1,
+    benchEquity: 1,
     streak: 0,
     bestStreak: 0,
   };
@@ -26,6 +26,8 @@
     stats: load(STORE_STATS, defaultStats),
     index: null,
     cache: new Map(),
+    windows: new Map(),
+    classDeck: [],
     round: null,
     busy: false,
     priceChart: null,
@@ -41,6 +43,7 @@
     statRounds: document.getElementById("statRounds"),
     statHit: document.getElementById("statHit"),
     statPnl: document.getElementById("statPnl"),
+    statExcess: document.getElementById("statExcess"),
     statStreak: document.getElementById("statStreak"),
     marketHint: document.getElementById("marketHint"),
     stockTitle: document.getElementById("stockTitle"),
@@ -113,11 +116,16 @@
     els.chartStatus.classList.toggle("hidden", !show);
   }
 
+  function excessReturn() {
+    return (state.stats.equity - 1) - (state.stats.benchEquity - 1);
+  }
+
   function renderStats() {
     const s = state.stats;
     els.statRounds.textContent = String(s.rounds);
     els.statHit.textContent = s.rounds ? Math.round((s.hits / s.rounds) * 100) + "%" : "—";
     els.statPnl.textContent = pct(s.equity - 1);
+    els.statExcess.textContent = s.rounds ? pct(excessReturn()) : "—";
     els.statStreak.textContent = String(s.streak);
   }
 
@@ -157,21 +165,65 @@
     return data;
   }
 
+  function stockMeta(id) {
+    return ((state.index && state.index.stocks) || []).find(function (row) { return row.id === id; });
+  }
+
   function pool() {
-    const stocks = (state.index && state.index.stocks) || [];
+    const stocks = ((state.index && state.index.stocks) || []).filter(function (row) {
+      return !row.benchmarkOnly;
+    });
     if (state.settings.market === "TW" || state.settings.market === "US") {
-      return stocks.filter((s) => s.market === state.settings.market);
+      return stocks.filter(function (s) { return s.market === state.settings.market; });
     }
     return stocks.slice();
   }
 
-  function pickRound(data) {
-    const n = data.t.length;
-    const minCut = CONTEXT + WARMUP;
-    const maxCut = n - REVEAL - 1;
-    if (maxCut <= minCut) throw new Error(data.id + " 資料不足");
-    const cutoff = minCut + Math.floor(Math.random() * (maxCut - minCut + 1));
-    return { cutoff, start: cutoff - CONTEXT + 1, end: cutoff + REVEAL };
+  function shuffle(list) {
+    const out = list.slice();
+    for (let i = out.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = out[i];
+      out[i] = out[j];
+      out[j] = tmp;
+    }
+    return out;
+  }
+
+  async function windowsFor(data) {
+    if (state.windows.has(data.id)) return state.windows.get(data.id);
+    const buckets = Rules.classifyWindows(data);
+    state.windows.set(data.id, buckets);
+    return buckets;
+  }
+
+  function nextClass() {
+    if (!state.classDeck.length) state.classDeck = shuffle(Rules.CLASSES);
+    return state.classDeck.pop();
+  }
+
+  async function pickBalancedRound() {
+    const choices = pool();
+    if (!choices.length) throw new Error("這個市場目前沒有資料");
+    const target = nextClass();
+    const order = shuffle(choices);
+    for (let i = 0; i < order.length; i += 1) {
+      const meta = order[i];
+      const data = await loadStock(meta);
+      const buckets = await windowsFor(data);
+      const cuts = buckets[target] || [];
+      if (!cuts.length) continue;
+      const cutoff = cuts[Math.floor(Math.random() * cuts.length)];
+      return {
+        meta: meta,
+        data: data,
+        cutoff: cutoff,
+        start: cutoff - CONTEXT + 1,
+        end: cutoff + REVEAL,
+        target: target,
+      };
+    }
+    throw new Error("抽不到符合條件的題目");
   }
 
   function barAt(data, i) {
@@ -375,6 +427,12 @@
     els.btnWatch.disabled = !on;
   }
 
+  function outcomeLabel(outcome) {
+    if (outcome === "up") return "上漲";
+    if (outcome === "down") return "下跌";
+    return "盤整";
+  }
+
   async function startRound() {
     if (state.busy) return;
     state.busy = true;
@@ -386,14 +444,10 @@
     els.ohlcBar.hidden = true;
     setStatus("抽出一題…", true);
     try {
-      const choices = pool();
-      if (!choices.length) throw new Error("這個市場目前沒有資料");
-      const meta = choices[Math.floor(Math.random() * choices.length)];
-      const data = await loadStock(meta);
-      const picked = pickRound(data);
+      const picked = await pickBalancedRound();
       state.round = {
-        meta: meta,
-        data: data,
+        meta: picked.meta,
+        data: picked.data,
         cutoff: picked.cutoff,
         start: picked.start,
         end: picked.end,
@@ -422,38 +476,33 @@
     return "觀望";
   }
 
-  function scoreChoice(choice, move) {
-    let hit = false;
-    let pnl = 0;
-    if (choice === "buy") {
-      hit = move > 0;
-      pnl = move;
-    } else if (choice === "sell") {
-      hit = move < 0;
-      pnl = -move;
-    } else {
-      hit = Math.abs(move) < WATCH_BAND;
-      pnl = 0;
-    }
-    return { hit: hit, pnl: pnl };
-  }
-
-  function explain(choice, move, hit) {
-    const dir = move > 0.005 ? "上漲" : move < -0.005 ? "下跌" : "幾乎走平";
+  function explain(choice, move, band, outcome, hit) {
     const base =
-      "揭曉的這 " + REVEAL + " 個交易日，收盤價" + dir + "了 " + pct(move) +
-      "。這只是這一段歷史剛好這樣走，不能拿來推論下一次。";
+      "揭曉的這 " + REVEAL + " 個交易日，收盤價變動 " + pct(move) +
+      "。這題的盤整門檻是 ±" + (band * 100).toFixed(1) +
+      "% ，所以結果算「" + outcomeLabel(outcome) + "」。這只是這一段歷史剛好這樣走，不能拿來推論下一次。";
     if (choice === "watch") {
-      return base + " 觀望不算進出場，所以這題假設報酬是 0%。漲跌幅不到 4% 時，觀望算命中。";
+      return base + " 觀望不算進出場，假設報酬是 0%。只有盤整時，觀望才算命中。";
     }
     if (hit) {
-      return base + " 你選的「" + actionLabel(choice) + "」和這段方向一致。單題命中不代表方法有效。";
+      return base + " 你選的「" + actionLabel(choice) + "」和這段明顯方向一致。單題命中不代表方法有效。";
     }
-    return base + " 你選的「" + actionLabel(choice) + "」和這段方向不一致。看錯一段很常見，重點是練習怎麼描述自己看到的結構。";
+    return base + " 你選的「" + actionLabel(choice) + "」沒有對上這段結果。盤整時買進或賣出都不算命中。";
   }
 
   function sleep(ms) {
     return new Promise(function (resolve) { setTimeout(resolve, ms); });
+  }
+
+  async function benchmarkFor(data, startDate, endDate) {
+    const benchId = ((state.index && state.index.benchmarks) || {})[data.market];
+    if (!benchId) return null;
+    const meta = stockMeta(benchId);
+    if (!meta) return null;
+    const bench = await loadStock(meta);
+    const ret = Rules.benchmarkReturn(bench, startDate, endDate);
+    if (ret == null) return null;
+    return { id: benchId, name: bench.name, ret: ret };
   }
 
   async function reveal(choice) {
@@ -471,7 +520,12 @@
     const cut = state.round.cutoff;
     const last = state.round.end;
     const move = data.c[last] / data.c[cut] - 1;
-    const scored = scoreChoice(choice, move);
+    const band = Rules.flatBand(data.c, cut);
+    const outcome = Rules.classifyMove(move, band);
+    const scored = Rules.scoreChoice(choice, outcome, move);
+    const bench = await benchmarkFor(data, data.t[cut], data.t[last]);
+    const excess = bench ? scored.pnl - bench.ret : null;
+
     state.stats.rounds += 1;
     if (scored.hit) {
       state.stats.hits += 1;
@@ -481,6 +535,7 @@
       state.stats.streak = 0;
     }
     state.stats.equity *= 1 + scored.pnl;
+    if (bench) state.stats.benchEquity *= 1 + bench.ret;
     save(STORE_STATS, state.stats);
     renderStats();
 
@@ -494,13 +549,18 @@
     els.rangeHint.textContent =
       "題目區間 " + data.t[state.round.start] + " ～ " + data.t[cut] +
       "　揭曉 " + data.t[cut + 1] + " ～ " + data.t[last];
-    els.resultKicker.textContent = scored.hit ? "命中" : "未命中";
+    els.resultKicker.textContent = (scored.hit ? "命中" : "未命中") + " · " + outcomeLabel(outcome);
     els.resultTitle.textContent = actionLabel(choice) + " · 假設報酬 " + pct(scored.pnl);
-    els.resultBody.textContent =
+    let body =
       "從 " + data.t[cut] + " 收盤 " + fmtPrice(data.c[cut]) +
       " 到 " + data.t[last] + " 收盤 " + fmtPrice(data.c[last]) +
       "，這段漲跌 " + pct(move) + "。";
-    els.resultExplain.textContent = explain(choice, move, scored.hit);
+    if (bench) {
+      body += " 同期" + bench.name + " " + pct(bench.ret) +
+        "，你的超額報酬 " + pct(excess) + "。";
+    }
+    els.resultBody.textContent = body;
+    els.resultExplain.textContent = explain(choice, move, band, outcome, scored.hit);
     document.body.classList.add("revealed");
     els.resultPanel.classList.remove("hidden");
     els.guessActions.classList.add("hidden");
@@ -565,13 +625,30 @@
     });
   }
 
+  async function sampleOutcomes(count) {
+    const tally = { up: 0, down: 0, flat: 0, buyHits: 0 };
+    for (let i = 0; i < count; i += 1) {
+      const picked = await pickBalancedRound();
+      const data = picked.data;
+      const move = data.c[picked.end] / data.c[picked.cutoff] - 1;
+      const band = Rules.flatBand(data.c, picked.cutoff);
+      const outcome = Rules.classifyMove(move, band);
+      tally[outcome] += 1;
+      if (Rules.scoreChoice("buy", outcome, move).hit) tally.buyHits += 1;
+    }
+    tally.buyHitRate = tally.buyHits / count;
+    return tally;
+  }
+
   async function boot() {
+    localStorage.removeItem("chartguess.stats.v1");
     applySettingsToForm();
     renderStats();
     bind();
     setStatus("載入歷史資料中…", true);
     try {
       await loadIndex();
+      window.ChartGuessDebug = { sampleOutcomes: sampleOutcomes };
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("./sw.js").catch(function () {});
       }

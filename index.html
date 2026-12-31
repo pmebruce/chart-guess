@@ -35,6 +35,7 @@
         <div><span>回合</span><b id="statRounds">0</b></div>
         <div><span>命中率</span><b id="statHit">—</b></div>
         <div><span>累積報酬</span><b id="statPnl">0.0%</b></div>
+        <div><span>超額報酬</span><b id="statExcess">—</b></div>
         <div><span>連勝</span><b id="statStreak">0</b></div>
       </section>
 
@@ -119,15 +120,19 @@
         <ol class="help-list">
           <li>畫面會出現一段真實歷史K線，但股票名稱和日期會先藏起來。</li>
           <li>請判斷接下來大約 20 個交易日：買進、賣出／放空，或觀望。</li>
-          <li>選好之後會揭曉後續走勢、股票名稱與日期，並計算這一題的結果。</li>
-          <li>觀望在漲跌幅不到 4% 時算命中。累積報酬是把每題的假設結果連乘起來。</li>
+          <li>題目會盡量平均抽出上漲、下跌、盤整三種結果，不會故意只出長期大漲的股票。</li>
+          <li>如果這 20 天漲跌幅很小，就算盤整。門檻至少 3%，波動大的股票會放寬一點，最多 8%。</li>
+          <li>盤整時，觀望才算命中。買進或賣出只有在明顯上漲或下跌時才算命中。</li>
+          <li>揭曉後會拿台股的 0050、美股的 SPY 當比較基準，看你的選擇有沒有比大盤好。超額報酬就是你的假設報酬減掉同期基準報酬。</li>
+          <li>如果只挑後來很成功的公司來練，會以為「一直買進」很容易贏。這叫倖存者偏差：消失或長期走弱的股票比較不容易被想起來。所以題庫也放了曾經大跌或長期疲弱的股票。</li>
         </ol>
-        <p class="fine">這是看圖練習，不是叫你真的買賣。僅供練習，不是投資建議。</p>
+        <p class="fine">規則更新後，舊的練習紀錄會重新開始。這是看圖練習，不是叫你真的買賣。僅供練習，不是投資建議。</p>
       </div>
     </div>
 
     <script src="./vendor/lightweight-charts.standalone.production.js"></script>
     <script src="./js/indicators.js"></script>
+    <script src="./js/rules.js"></script>
     <script src="./js/app.js"></script>
   </body>
 </html>

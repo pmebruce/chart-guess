@@ -1,10 +1,11 @@
-const CACHE = "chart-guess-v3";
+const CACHE = "chart-guess-v4";
 const PRECACHE = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./css/styles.css",
   "./js/app.js",
+  "./js/rules.js",
   "./js/indicators.js",
   "./vendor/lightweight-charts.standalone.production.js",
   "./icons/icon-192.png",
