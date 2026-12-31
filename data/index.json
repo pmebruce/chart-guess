@@ -3,6 +3,10 @@
   "start": "2014-01-01",
   "source": "Yahoo Finance chart API, with FinMind and TWSE as fallbacks",
   "note": "Daily OHLCV, split/dividend adjusted when the source provides it. For practice only.",
+  "benchmarks": {
+    "TW": "0050",
+    "US": "SPY"
+  },
   "stocks": [
     {
       "id": "2330",
@@ -14,7 +18,8 @@
       "bars": 3158,
       "from": "2014-01-02",
       "to": "2026-12-31",
-      "source": "Yahoo Finance chart API"
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "2454",
@@ -26,7 +31,8 @@
       "bars": 3157,
       "from": "2014-01-02",
       "to": "2026-12-31",
-      "source": "Yahoo Finance chart API"
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "2308",
@@ -38,7 +44,8 @@
       "bars": 3158,
       "from": "2014-01-02",
       "to": "2026-12-31",
-      "source": "Yahoo Finance chart API"
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "2327",
@@ -50,7 +57,8 @@
       "bars": 3115,
       "from": "2014-01-02",
       "to": "2026-12-31",
-      "source": "Yahoo Finance chart API"
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "2317",
@@ -62,7 +70,8 @@
       "bars": 3150,
       "from": "2014-01-02",
       "to": "2026-12-31",
-      "source": "Yahoo Finance chart API"
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "0050",
@@ -74,7 +83,8 @@
       "bars": 3154,
       "from": "2014-01-02",
       "to": "2026-12-31",
-      "source": "Yahoo Finance chart API"
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "2303",
@@ -86,7 +96,8 @@
       "bars": 3157,
       "from": "2014-01-02",
       "to": "2026-12-31",
-      "source": "Yahoo Finance chart API"
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "2412",
@@ -98,7 +109,8 @@
       "bars": 3158,
       "from": "2014-01-02",
       "to": "2026-12-31",
-      "source": "Yahoo Finance chart API"
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "2881",
@@ -110,7 +122,8 @@
       "bars": 3158,
       "from": "2014-01-02",
       "to": "2026-12-31",
-      "source": "Yahoo Finance chart API"
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "2882",
@@ -122,7 +135,8 @@
       "bars": 3158,
       "from": "2014-01-02",
       "to": "2026-12-31",
-      "source": "Yahoo Finance chart API"
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "2382",
@@ -134,7 +148,8 @@
       "bars": 3158,
       "from": "2014-01-02",
       "to": "2026-12-31",
-      "source": "Yahoo Finance chart API"
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "3711",
@@ -146,7 +161,8 @@
       "bars": 3148,
       "from": "2014-01-02",
       "to": "2026-12-31",
-      "source": "Yahoo Finance chart API"
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "3008",
@@ -158,7 +174,8 @@
       "bars": 3158,
       "from": "2014-01-02",
       "to": "2026-12-31",
-      "source": "Yahoo Finance chart API"
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "2357",
@@ -170,7 +187,8 @@
       "bars": 3158,
       "from": "2014-01-02",
       "to": "2026-12-31",
-      "source": "Yahoo Finance chart API"
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "2603",
@@ -182,7 +200,8 @@
       "bars": 3151,
       "from": "2014-01-02",
       "to": "2026-12-31",
-      "source": "Yahoo Finance chart API"
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "1301",
@@ -194,7 +213,8 @@
       "bars": 3158,
       "from": "2014-01-02",
       "to": "2026-12-31",
-      "source": "Yahoo Finance chart API"
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "2002",
@@ -206,7 +226,8 @@
       "bars": 3158,
       "from": "2014-01-02",
       "to": "2026-12-31",
-      "source": "Yahoo Finance chart API"
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "2891",
@@ -218,7 +239,8 @@
       "bars": 3158,
       "from": "2014-01-02",
       "to": "2026-12-31",
-      "source": "Yahoo Finance chart API"
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "2379",
@@ -230,7 +252,8 @@
       "bars": 3158,
       "from": "2014-01-02",
       "to": "2026-12-31",
-      "source": "Yahoo Finance chart API"
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "3034",
@@ -242,7 +265,8 @@
       "bars": 3158,
       "from": "2014-01-02",
       "to": "2026-12-31",
-      "source": "Yahoo Finance chart API"
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "2395",
@@ -254,7 +278,8 @@
       "bars": 3158,
       "from": "2014-01-02",
       "to": "2026-12-31",
-      "source": "Yahoo Finance chart API"
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "2345",
@@ -266,7 +291,99 @@
       "bars": 3158,
       "from": "2014-01-02",
       "to": "2026-12-31",
-      "source": "Yahoo Finance chart API"
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
+    },
+    {
+      "id": "2498",
+      "yahoo": "2498.TW",
+      "name": "宏達電",
+      "market": "TW",
+      "currency": "TWD",
+      "file": "2498.json.gz",
+      "bars": 3157,
+      "from": "2014-01-02",
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
+    },
+    {
+      "id": "2409",
+      "yahoo": "2409.TW",
+      "name": "友達",
+      "market": "TW",
+      "currency": "TWD",
+      "file": "2409.json.gz",
+      "bars": 3151,
+      "from": "2014-01-02",
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
+    },
+    {
+      "id": "3481",
+      "yahoo": "3481.TW",
+      "name": "群創",
+      "market": "TW",
+      "currency": "TWD",
+      "file": "3481.json.gz",
+      "bars": 3137,
+      "from": "2014-01-02",
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
+    },
+    {
+      "id": "2610",
+      "yahoo": "2610.TW",
+      "name": "華航",
+      "market": "TW",
+      "currency": "TWD",
+      "file": "2610.json.gz",
+      "bars": 3158,
+      "from": "2014-01-02",
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
+    },
+    {
+      "id": "3576",
+      "yahoo": "3576.TW",
+      "name": "聯合再生",
+      "market": "TW",
+      "currency": "TWD",
+      "file": "3576.json.gz",
+      "bars": 3151,
+      "from": "2014-01-02",
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
+    },
+    {
+      "id": "6244",
+      "yahoo": "6244.TWO",
+      "name": "茂迪",
+      "market": "TW",
+      "currency": "TWD",
+      "file": "6244.json.gz",
+      "bars": 3140,
+      "from": "2014-01-02",
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
+    },
+    {
+      "id": "2393",
+      "yahoo": "2393.TW",
+      "name": "億光",
+      "market": "TW",
+      "currency": "TWD",
+      "file": "2393.json.gz",
+      "bars": 3158,
+      "from": "2014-01-02",
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "NVDA",
@@ -275,10 +392,11 @@
       "market": "US",
       "currency": "USD",
       "file": "NVDA.json.gz",
-      "bars": 3268,
+      "bars": 3269,
       "from": "2014-01-02",
-      "to": "2026-12-30",
-      "source": "Yahoo Finance chart API"
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "TSLA",
@@ -287,10 +405,11 @@
       "market": "US",
       "currency": "USD",
       "file": "TSLA.json.gz",
-      "bars": 3268,
+      "bars": 3269,
       "from": "2014-01-02",
-      "to": "2026-12-30",
-      "source": "Yahoo Finance chart API"
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "GOOG",
@@ -299,10 +418,11 @@
       "market": "US",
       "currency": "USD",
       "file": "GOOG.json.gz",
-      "bars": 3268,
+      "bars": 3269,
       "from": "2014-01-02",
-      "to": "2026-12-30",
-      "source": "Yahoo Finance chart API"
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "AAPL",
@@ -311,10 +431,11 @@
       "market": "US",
       "currency": "USD",
       "file": "AAPL.json.gz",
-      "bars": 3268,
+      "bars": 3269,
       "from": "2014-01-02",
-      "to": "2026-12-30",
-      "source": "Yahoo Finance chart API"
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "MSFT",
@@ -323,10 +444,11 @@
       "market": "US",
       "currency": "USD",
       "file": "MSFT.json.gz",
-      "bars": 3268,
+      "bars": 3269,
       "from": "2014-01-02",
-      "to": "2026-12-30",
-      "source": "Yahoo Finance chart API"
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "AMZN",
@@ -335,10 +457,11 @@
       "market": "US",
       "currency": "USD",
       "file": "AMZN.json.gz",
-      "bars": 3268,
+      "bars": 3269,
       "from": "2014-01-02",
-      "to": "2026-12-30",
-      "source": "Yahoo Finance chart API"
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "META",
@@ -347,10 +470,11 @@
       "market": "US",
       "currency": "USD",
       "file": "META.json.gz",
-      "bars": 3268,
+      "bars": 3269,
       "from": "2014-01-02",
-      "to": "2026-12-30",
-      "source": "Yahoo Finance chart API"
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "PLTR",
@@ -359,10 +483,11 @@
       "market": "US",
       "currency": "USD",
       "file": "PLTR.json.gz",
-      "bars": 1570,
+      "bars": 1571,
       "from": "2020-09-30",
-      "to": "2026-12-30",
-      "source": "Yahoo Finance chart API"
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "AMD",
@@ -371,10 +496,11 @@
       "market": "US",
       "currency": "USD",
       "file": "AMD.json.gz",
-      "bars": 3267,
+      "bars": 3268,
       "from": "2014-01-02",
-      "to": "2026-12-30",
-      "source": "Yahoo Finance chart API"
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "AVGO",
@@ -383,10 +509,11 @@
       "market": "US",
       "currency": "USD",
       "file": "AVGO.json.gz",
-      "bars": 3268,
+      "bars": 3269,
       "from": "2014-01-02",
-      "to": "2026-12-30",
-      "source": "Yahoo Finance chart API"
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "NFLX",
@@ -395,10 +522,11 @@
       "market": "US",
       "currency": "USD",
       "file": "NFLX.json.gz",
-      "bars": 3268,
+      "bars": 3269,
       "from": "2014-01-02",
-      "to": "2026-12-30",
-      "source": "Yahoo Finance chart API"
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
     },
     {
       "id": "INTC",
@@ -407,10 +535,180 @@
       "market": "US",
       "currency": "USD",
       "file": "INTC.json.gz",
-      "bars": 3268,
+      "bars": 3269,
       "from": "2014-01-02",
-      "to": "2026-12-30",
-      "source": "Yahoo Finance chart API"
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
+    },
+    {
+      "id": "BA",
+      "yahoo": "BA",
+      "name": "波音",
+      "market": "US",
+      "currency": "USD",
+      "file": "BA.json.gz",
+      "bars": 3269,
+      "from": "2014-01-02",
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
+    },
+    {
+      "id": "PYPL",
+      "yahoo": "PYPL",
+      "name": "PayPal",
+      "market": "US",
+      "currency": "USD",
+      "file": "PYPL.json.gz",
+      "bars": 2891,
+      "from": "2015-07-06",
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
+    },
+    {
+      "id": "NKE",
+      "yahoo": "NKE",
+      "name": "Nike",
+      "market": "US",
+      "currency": "USD",
+      "file": "NKE.json.gz",
+      "bars": 3269,
+      "from": "2014-01-02",
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
+    },
+    {
+      "id": "DIS",
+      "yahoo": "DIS",
+      "name": "迪士尼",
+      "market": "US",
+      "currency": "USD",
+      "file": "DIS.json.gz",
+      "bars": 3269,
+      "from": "2014-01-02",
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
+    },
+    {
+      "id": "PFE",
+      "yahoo": "PFE",
+      "name": "輝瑞",
+      "market": "US",
+      "currency": "USD",
+      "file": "PFE.json.gz",
+      "bars": 3269,
+      "from": "2014-01-02",
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
+    },
+    {
+      "id": "F",
+      "yahoo": "F",
+      "name": "福特",
+      "market": "US",
+      "currency": "USD",
+      "file": "F.json.gz",
+      "bars": 3269,
+      "from": "2014-01-02",
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
+    },
+    {
+      "id": "GE",
+      "yahoo": "GE",
+      "name": "奇異",
+      "market": "US",
+      "currency": "USD",
+      "file": "GE.json.gz",
+      "bars": 3269,
+      "from": "2014-01-02",
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
+    },
+    {
+      "id": "CCL",
+      "yahoo": "CCL",
+      "name": "嘉年華郵輪",
+      "market": "US",
+      "currency": "USD",
+      "file": "CCL.json.gz",
+      "bars": 3269,
+      "from": "2014-01-02",
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
+    },
+    {
+      "id": "IBM",
+      "yahoo": "IBM",
+      "name": "IBM",
+      "market": "US",
+      "currency": "USD",
+      "file": "IBM.json.gz",
+      "bars": 3269,
+      "from": "2014-01-02",
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
+    },
+    {
+      "id": "T",
+      "yahoo": "T",
+      "name": "AT&T",
+      "market": "US",
+      "currency": "USD",
+      "file": "T.json.gz",
+      "bars": 3269,
+      "from": "2014-01-02",
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
+    },
+    {
+      "id": "AAL",
+      "yahoo": "AAL",
+      "name": "美國航空",
+      "market": "US",
+      "currency": "USD",
+      "file": "AAL.json.gz",
+      "bars": 3269,
+      "from": "2014-01-02",
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
+    },
+    {
+      "id": "FRCB",
+      "yahoo": "FRCB",
+      "name": "第一共和銀行",
+      "market": "US",
+      "currency": "USD",
+      "file": "FRCB.json.gz",
+      "bars": 2347,
+      "from": "2014-01-02",
+      "to": "2023-04-28",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": false
+    },
+    {
+      "id": "SPY",
+      "yahoo": "SPY",
+      "name": "SPDR S&P 500",
+      "market": "US",
+      "currency": "USD",
+      "file": "SPY.json.gz",
+      "bars": 3269,
+      "from": "2014-01-02",
+      "to": "2026-12-31",
+      "source": "Yahoo Finance chart API",
+      "benchmarkOnly": true
     }
   ]
 }
